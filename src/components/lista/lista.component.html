@@ -1,0 +1,44 @@
+<h2>Sistema de Votaciones</h2>
+
+<app-formulario
+  (agregar)="agregar($event)">
+</app-formulario>
+
+<hr>
+
+<div *ngFor="let item of items">
+
+  <h3>
+    {{ item.nombre }}
+  </h3>
+
+  <p>
+    {{ item.descripcion }}
+  </p>
+
+  <p>
+    Votos: {{ item.votos }}
+  </p>
+
+  <button
+    (click)="positivo(item.id)">
+
+    👍
+
+  </button>
+
+  <button
+    (click)="negativo(item.id)">
+
+    👎
+
+  </button>
+
+  <button
+    (click)="eliminar(item.id)">
+
+    Eliminar
+
+  </button>
+
+</div>

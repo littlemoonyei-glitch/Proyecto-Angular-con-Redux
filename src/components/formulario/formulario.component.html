@@ -1,0 +1,46 @@
+<form [formGroup]="form">
+
+  <input
+    type="text"
+    formControlName="nombre"
+    placeholder="Nombre">
+
+  <div
+    *ngIf="form.controls['nombre'].hasError('required')">
+
+    Nombre requerido
+
+  </div>
+
+  <div
+    *ngIf="form.controls['nombre'].hasError('invalidNombre')">
+
+    Debe tener al menos 5 caracteres
+
+  </div>
+
+  <br>
+
+  <input
+    type="text"
+    formControlName="descripcion"
+    placeholder="Descripción">
+
+  <div
+    *ngIf="form.controls['descripcion'].hasError('required')">
+
+    Descripción requerida
+
+  </div>
+
+  <br>
+
+  <button
+    type="button"
+    (click)="guardar()">
+
+    Agregar
+
+  </button>
+
+</form>
